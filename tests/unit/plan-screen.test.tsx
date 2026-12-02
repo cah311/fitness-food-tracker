@@ -1,21 +1,26 @@
 import { render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import HomeScreen from '../../app/(tabs)/index';
+import PlanScreen from '../../app/(tabs)/plan';
 
 const initialMetrics = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-describe('<HomeScreen />', () => {
-  test('renders the product name', async () => {
+describe('<PlanScreen />', () => {
+  test('renders the Plan title', async () => {
     await render(
       <SafeAreaProvider initialMetrics={initialMetrics}>
-        <HomeScreen />
+        <PlanScreen />
       </SafeAreaProvider>,
     );
 
-    expect(screen.getByText('Protein Meal Planner')).toBeTruthy();
+    expect(screen.getByText('Plan')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Planning will ask how much, what is on hand, and which cuisine.',
+      ),
+    ).toBeTruthy();
   });
 });

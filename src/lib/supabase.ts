@@ -1,11 +1,12 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
+import { authClientOptions } from '@/lib/authClientOptions';
+
 let client: SupabaseClient | null = null;
 
 /**
- * The single Supabase client. Callers in later phases use this instead of
- * creating their own. It stays unconfigured until the public env vars are set,
- * and nothing in the Phase 1 screens calls it.
+ * The single Supabase client. The publishable key belongs in
+ * EXPO_PUBLIC_SUPABASE_ANON_KEY. The secret key never does.
  */
 export function getSupabaseClient(): SupabaseClient {
   if (client) {
@@ -21,6 +22,9 @@ export function getSupabaseClient(): SupabaseClient {
     );
   }
 
-  client = createClient(url, anonKey);
+  client = createClient(url, anonKey, {
+    auth: authClientOptions,
+  });
+
   return client;
 }
