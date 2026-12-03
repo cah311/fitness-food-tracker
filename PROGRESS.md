@@ -65,3 +65,10 @@ How to test on a phone: pull this branch, run `pnpm expo start`, and scan the QR
 - Next: Phase 4, one feature at a time, starting with the creator directory and playback. Before that, name the creators to showcase. YouTube and Gemini keys stay in Edge Function secrets.
 
 How to test on a phone: pull this branch, copy `.env.example` to `.env`, and fill in the Supabase URL and publishable key. Apply the profiles migration. Run `pnpm expo start` and scan the QR code with Expo Go. On Settings, tap Sign in, create an account, and land on Plan. Sign out. Open the web app, sign in with the same email, and confirm Settings shows that email. On Favorites, while signed out, tap Sign in. Plan and Browse open without an account. Delete account stays disabled and says "Arrives in Phase 6".
+
+## 2026-12-03 — Phase 3 / sign-up failure and password visibility
+
+- Done: Password fields have a show/hide control. When Supabase refuses a new account, the screen shows Supabase's message. The phone now supplies a SHA-256 digest so the sign-up challenge is not sent as plain text.
+- Decisions made: Added `expo-crypto` because Expo Go has no Web Crypto digest, and Supabase was warning that the code challenge would fall back to plain. Added `@expo/vector-icons` for the eye icon. The sign-in screen still hides whether an email is registered.
+- Known issues: The profiles migration still has to be applied in the SQL editor. A message about a database error or a confirmation email is Supabase refusing the account for that reason.
+- Next: Phase 4, one feature at a time, starting with the creator directory and playback. Before that, name the creators to showcase. YouTube and Gemini keys stay in Edge Function secrets.

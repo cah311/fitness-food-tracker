@@ -40,10 +40,6 @@ export function signUpFailureMessage(message: string): string {
     return SIGN_UP_EXISTS;
   }
 
-  if (/password/i.test(message) && !message.includes('@')) {
-    return message;
-  }
-
   if (
     /failed to fetch|network request failed|could not resolve|enotfound/i.test(
       message,
@@ -56,5 +52,11 @@ export function signUpFailureMessage(message: string): string {
     return TRY_AGAIN;
   }
 
-  return SIGN_UP_FAILURE;
+  const trimmed = message.trim();
+
+  if (!trimmed || /sb_secret|service_role|eyJ/.test(trimmed)) {
+    return SIGN_UP_FAILURE;
+  }
+
+  return trimmed;
 }

@@ -71,6 +71,12 @@ describe('auth messages', () => {
     );
   });
 
+  test('shows the provider reason when an account cannot be created', () => {
+    expect(signUpFailureMessage('Database error saving new user')).toBe(
+      'Database error saving new user',
+    );
+  });
+
   test('reset copy does not reveal registration', () => {
     expect(RESET_SENT).toBe(
       'If an account exists, a reset message is on its way.',

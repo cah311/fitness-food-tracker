@@ -1,4 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  screen,
+  userEvent,
+} from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -50,6 +55,22 @@ describe('design system', () => {
     expect(screen.getByText('Save')).toBeTruthy();
     fireEvent.press(screen.getByRole('button', { name: 'Save the plan' }));
     expect(onPress).not.toHaveBeenCalled();
+  });
+
+  test('a password field can be revealed', async () => {
+    await render(
+      <Input
+        label="Password"
+        value="secret1"
+        onChangeText={() => undefined}
+        secureTextEntry
+      />,
+    );
+
+    expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true);
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('button', { name: 'Show password' }));
+    expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false);
   });
 
   test('Input shows its error', async () => {

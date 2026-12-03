@@ -1,6 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 import { authClientOptions } from '@/lib/authClientOptions';
+import { installWebCrypto } from '@/lib/webCrypto';
+
+installWebCrypto();
 
 let client: SupabaseClient | null = null;
 
