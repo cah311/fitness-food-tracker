@@ -1,1 +1,4 @@
--- Seed data arrives with the video directory in Phase 4.
+-- The owner adds creators and published videos in the Supabase SQL editor
+-- or table editor. This file does not insert channels.
+-- Fixture counts used by unit tests are labelled "fixture counts, replaced by refresh"
+-- and are not loaded into the database.

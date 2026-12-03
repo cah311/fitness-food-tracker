@@ -72,3 +72,18 @@ How to test on a phone: pull this branch, copy `.env.example` to `.env`, and fil
 - Decisions made: Added `expo-crypto` because Expo Go has no Web Crypto digest, and Supabase was warning that the code challenge would fall back to plain. Added `@expo/vector-icons` for the eye icon. The sign-in screen still hides whether an email is registered.
 - Known issues: The profiles migration still has to be applied in the SQL editor. A message about a database error or a confirmation email is Supabase refusing the account for that reason.
 - Next: Phase 4, one feature at a time, starting with the creator directory and playback. Before that, name the creators to showcase. YouTube and Gemini keys stay in Edge Function secrets.
+
+## 2026-12-03 — Phase 4.1 / directory and playback
+
+- Done: Browse lists published videos with ingredient, cuisine, and dish filters, catalog search, and the three sorts. A video screen plays YouTube's embed and opens `https://www.youtube.com/watch?v=`. The migration adds creators, videos, metrics, tags, aliases, video tags, favorites, and the public save-count view. Recipes are not in this migration. The video screen says the written recipe is not up yet. Save explains that saving arrives in a later update.
+- Decisions made:
+  - No creator list was available, so nothing was seeded. The owner adds creators and videos in the Supabase SQL editor or table editor. Unit-test rows are labelled "fixture counts, replaced by refresh" and are not inserted into the database. There is no fixture flag in the app.
+  - Expo SDK 58 documents `react-native-webview` for web content and does not ship a YouTube player. Native playback loads YouTube's embed in that WebView. Web uses the same embed in an iframe, because that package has no web build. Watch on YouTube uses `expo-linking` and the https watch URL. The app does not download the video.
+  - Stale YouTube counts, older than 30 days, are left out of Browse before sorting. A missing count is treated the same way. Save counts come from `video_save_counts` and are zero until favorites exist.
+  - Maestro was not run. The happy path is covered by the catalog unit tests and the screen test that finds Watch on YouTube.
+- Known issues:
+  - Run `supabase/migrations/0001_profiles.sql` if it is not applied yet, then `supabase/migrations/0002_catalog.sql`, then `supabase/tests/catalog_rls.sql`. Until 0002 is applied, Browse says the catalog could not be loaded.
+  - Adding a video from a YouTube link is the next feature. YouTube and Gemini keys stay in Edge Function secrets.
+- Next: Phase 4.2, add by link and refresh, after the YouTube Data API key is in the function secrets. Or add the starter creators in the SQL editor so Browse has real videos before that.
+
+How to test on a phone: pull main, run `pnpm expo start`, and scan the QR code with Expo Go. Open Browse. With no published videos, it says "No videos are published yet." The three sort controls are on the screen. After you insert a published video, its creator, a fresh `video_metrics` row, and confirmed tags, leave and reopen Browse, then open the video and tap Watch on YouTube.
